@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+.vercel
+Thumbs.db
+.claude/
+data/raw/brochures/*.pdf

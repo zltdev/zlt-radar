@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZLT Radar · Comercializadores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root {
+    --bg: #fafbfc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-soft: #475569;
+    --text-muted: #94a3b8;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --success: #059669;
+    --warn: #d97706;
+    --danger: #dc2626;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.06);
+    --shadow: 0 4px 6px -1px rgba(15,23,42,0.08), 0 2px 4px -2px rgba(15,23,42,0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(15,23,42,0.1), 0 4px 6px -4px rgba(15,23,42,0.08);
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: 'Inter', -apple-system, sans-serif; font-size: 13px; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* HEADER */
+  header.topbar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: white;
+    padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 24px; position: relative; overflow: hidden;
+  }
+  header.topbar::before {
+    content: ''; position: absolute; top: 0; right: 0; width: 500px; height: 100%;
+    background: radial-gradient(circle at 70% 50%, rgba(99,102,241,0.15), transparent 60%);
+    pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand .logo {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 16px;
+    box-shadow: 0 2px 12px rgba(99,102,241,0.4);
+  }
+  .brand h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand .sub { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
+
+  .stats { display: flex; gap: 0; position: relative; }
+  .stats > div { padding: 0 18px; border-right: 1px solid rgba(255,255,255,0.1); }
+  .stats > div:last-child { border-right: none; padding-right: 0; }
+  .stats strong { display: block; font-size: 22px; font-weight: 600; font-family: 'JetBrains Mono', monospace; color: #fff; letter-spacing: -0.02em; }
+  .stats span { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* TABS */
+  nav.tabs {
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 0 24px; display: flex; gap: 2px;
+    overflow-x: auto;
+  }
+  nav.tabs button {
+    background: none; border: none;
+    padding: 12px 16px;
+    font-family: inherit; font-size: 13px; font-weight: 500;
+    color: var(--text-soft);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 7px;
+    white-space: nowrap;
+  }
+  nav.tabs button:hover { color: var(--text); background: #f1f5f9; }
+  nav.tabs button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  nav.tabs button .badge {
+    background: #f1f5f9; color: var(--text-soft);
+    font-size: 10px; padding: 1px 6px; border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  nav.tabs button.active .badge { background: var(--accent); color: white; }
+  .tab-section { font-weight: 600; color: var(--text-muted); padding: 12px 8px 12px 16px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; align-self: center; }
+
+  /* MAIN */
+  main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+
+  .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 20px; margin-bottom: 16px; }
+  .card-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+  /* PROJECT CARD */
+  .proyecto-hero {
+    display: grid; grid-template-columns: 1fr 380px; gap: 24px;
+    background: var(--card); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    overflow: hidden; margin-bottom: 20px;
+  }
+  .proyecto-hero .info { padding: 24px 28px; }
+  .proyecto-hero h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .proyecto-hero .subtitulo { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; }
+  .proyecto-hero .meta-row { display: flex; gap: 18px; margin-bottom: 16px; flex-wrap: wrap; }
+  .proyecto-hero .meta-row > div { font-size: 12px; }
+  .proyecto-hero .meta-row label { display: block; color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; font-weight: 500; }
+  .proyecto-hero .meta-row b { color: var(--text); font-weight: 600; font-size: 13px; }
+  .proyecto-hero .links { display: flex; gap: 8px; margin-top: 16px; }
+  .proyecto-hero .links a {
+    background: var(--accent); color: white; text-decoration: none;
+    padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: 500;
+    transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .proyecto-hero .links a.outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .proyecto-hero .links a:hover { background: var(--accent-hover); }
+  .proyecto-hero .links a.outline:hover { background: #eef2ff; }
+
+  .proyecto-hero .map-wrap { height: 100%; min-height: 220px; background: #1a2338; }
+  .proyecto-hero .map-wrap .leaflet-container { height: 100%; min-height: 220px; }
+
+  /* TYPE BADGE */
+  .type-badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; color: white; }
+  .type-vivienda { background: #2563eb; }
+  .type-condominio { background: #6366f1; }
+  .type-residencial { background: #06b6d4; }
+  .type-industrial { background: #dc2626; }
+  .type-logistico { background: #ea580c; }
+  .type-corporativo { background: #9333ea; }
+
+  /* COMERCIALIZADOR CARD */
+  .com-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; transition: all 0.15s; cursor: pointer;
+  }
+  .com-card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .com-card.developer { border-left: 3px solid var(--success); }
+  .com-card.broker { border-left: 3px solid var(--accent); }
+  .com-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .com-card .tipo { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 500; margin-bottom: 8px; }
+  .com-card .tipo.developer { color: var(--success); }
+  .com-card .tipo.broker { color: var(--accent); }
+  .com-card .meta { font-size: 11px; color: var(--text-soft); line-height: 1.5; }
+  .com-card .meta b { color: var(--text); font-weight: 500; }
+  .com-card .price { font-size: 16px; font-weight: 600; color: var(--text); margin-top: 8px; font-family: 'JetBrains Mono', monospace; }
+  .com-card a { color: var(--accent); text-decoration: none; font-size: 11px; }
+  .com-card a:hover { text-decoration: underline; }
+
+  /* TABLE */
+  .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead th {
+    background: #f8fafc; padding: 9px 12px; text-align: left;
+    font-weight: 600; font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--text-soft);
+    border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  tbody tr { border-bottom: 1px solid #f1f5f9; transition: background 0.1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #eef2ff; }
+  tbody td { padding: 9px 12px; vertical-align: middle; }
+  tbody td.num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; text-align: right; font-size: 11px; }
+  tbody td a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  tbody td a:hover { text-decoration: underline; }
+  .portal-chip { font-size: 10px; padding: 1px 8px; border-radius: 3px; background: #f1f5f9; color: var(--text-soft); font-weight: 500; }
+
+  /* RESUMEN VIEW */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow-sm);
+  }
+  .kpi label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; }
+  .kpi strong { display: block; font-size: 28px; font-weight: 700; font-family: 'JetBrains Mono', monospace; letter-spacing: -0.02em; margin-top: 4px; color: var(--text); }
+  .kpi .delta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* MATRIX */
+  .matrix-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: auto; margin-bottom: 16px; }
+  .matrix { border-collapse: collapse; width: 100%; font-size: 12px; }
+  .matrix th, .matrix td { padding: 10px 12px; text-align: center; border-bottom: 1px solid #f1f5f9; }
+  .matrix thead th { background: #f8fafc; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-soft); position: sticky; top: 0; }
+  .matrix tbody td:first-child, .matrix tbody th { text-align: left; font-weight: 600; color: var(--text); background: #f8fafc; position: sticky; left: 0; }
+  .matrix .cell-active { background: var(--accent); color: white; font-weight: 600; border-radius: 4px; padding: 4px 10px; display: inline-block; min-width: 28px; }
+  .matrix .cell-empty { color: var(--border-strong); }
+
+  /* MAP FULL */
+  #fullmap { height: calc(100vh - 200px); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+  .leaflet-container { font-family: inherit; }
+  .leaflet-popup-content-wrapper { border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+
+  /* COMPETITORS */
+  .alert {
+    background: #fef3c7; border-left: 3px solid var(--warn);
+    padding: 12px 16px; border-radius: var(--radius); margin-bottom: 16px;
+    font-size: 12px;
+  }
+  .alert b { color: var(--warn); }
+
+  /* HELPERS */
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+  .empty-state h3 { font-size: 16px; margin-bottom: 6px; color: var(--text-soft); }
+  .empty-state p { font-size: 13px; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 768px) {
+    .proyecto-hero { grid-template-columns: 1fr; }
+    .proyecto-hero .map-wrap { min-height: 180px; }
+    main { padding: 16px; }
+    header.topbar { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">Z</div>
+    <div>
+      <h1>ZLT Radar</h1>
+      <div class="sub">Comercializadores · Listings · Tracking</div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><strong id="kpi-proyectos">—</strong><span>proyectos</span></div>
+    <div><strong id="kpi-listings">—</strong><span>listings</span></div>
+    <div><strong id="kpi-comercializadores">—</strong><span>comercializadores</span></div>
+    <div><strong id="kpi-portales">—</strong><span>portales</span></div>
+    <div><strong id="kpi-fecha">—</strong><span>último scrape</span></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="active" data-view="resumen">📊 Resumen</button>
+  <span class="tab-section">Proyectos</span>
+  <!-- inyectados dinámicamente -->
+  <span class="tab-section">Vistas</span>
+  <button data-view="mapa">🗺 Mapa</button>
+  <button data-view="comercializadores">🤝 Comercializadores</button>
+  <button data-view="competencia">⚠ Competencia</button>
+</nav>
+
+<main id="main"></main>
+
+<script src="listings.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const META = window.METADATA || {};
+const PROYECTOS = window.PROYECTOS || [];
+const LISTINGS = window.LISTINGS || [];
+
+// KPIs
+document.getElementById('kpi-proyectos').textContent = `${META.proyectos_con_listings}/${META.total_proyectos}`;
+document.getElementById('kpi-listings').textContent = META.total_listings;
+document.getElementById('kpi-comercializadores').textContent = META.comercializadores_unicos;
+document.getElementById('kpi-portales').textContent = Object.keys(META.por_portal || {}).length;
+document.getElementById('kpi-fecha').textContent = META.fecha_scrape;
+
+// Inject tabs por proyecto
+const tabsEl = document.getElementById('tabs');
+const proyectosSection = tabsEl.querySelector('.tab-section');
+PROYECTOS.forEach(p => {
+  const count = (META.por_proyecto && META.por_proyecto[p.id]) || 0;
+  const btn = document.createElement('button');
+  btn.dataset.view = 'proyecto';
+  btn.dataset.proyectoId = p.id;
+  btn.innerHTML = `${p.nombre} <span class="badge">${count}</span>`;
+  proyectosSection.after(btn);
+});
+// Re-order — inserciones se acumulan; volver a colocar correctamente
+const allBtns = [...tabsEl.querySelectorAll('button')];
+const sections = [...tabsEl.querySelectorAll('.tab-section')];
+tabsEl.innerHTML = '';
+tabsEl.appendChild(allBtns[0]); // resumen
+tabsEl.appendChild(sections[0]); // section "Proyectos"
+PROYECTOS.forEach(p => {
+  const count = (META.por_proyecto && META.por_proyecto[p.id]) || 0;
+  const btn = document.createElement('button');
+  btn.dataset.view = 'proyecto';
+  btn.dataset.proyectoId = p.id;
+  btn.innerHTML = `${p.nombre} <span class="badge">${count}</span>`;
+  tabsEl.appendChild(btn);
+});
+tabsEl.appendChild(sections[1]); // section "Vistas"
+allBtns.slice(1).forEach(b => tabsEl.appendChild(b));
+
+// Tab navigation
+function setActive(tab) {
+  tabsEl.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  tab.classList.add('active');
+}
+function fmt(n, d = 0) {
+  if (n == null || isNaN(n)) return '—';
+  return n.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function escHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+const main = document.getElementById('main');
+
+function renderResumen() {
+  const proyectosListings = {};
+  for (const l of LISTINGS) {
+    proyectosListings[l.proyecto_id] = proyectosListings[l.proyecto_id] || [];
+    proyectosListings[l.proyecto_id].push(l);
+  }
+  const allComercs = [...new Set(LISTINGS.map(l => l.comercializador).filter(Boolean))].sort();
+
+  // Matriz proyecto × comercializador
+  let matrixHtml = `<div class="matrix-wrap"><table class="matrix"><thead><tr><th></th>`;
+  for (const c of allComercs) matrixHtml += `<th>${escHtml(c)}</th>`;
+  matrixHtml += `</tr></thead><tbody>`;
+  for (const p of PROYECTOS) {
+    matrixHtml += `<tr><td>${escHtml(p.nombre)}</td>`;
+    for (const c of allComercs) {
+      const matches = LISTINGS.filter(l => l.proyecto_id === p.id && l.comercializador === c);
+      if (matches.length) {
+        matrixHtml += `<td><span class="cell-active">${matches.length}</span></td>`;
+      } else {
+        matrixHtml += `<td><span class="cell-empty">·</span></td>`;
+      }
+    }
+    matrixHtml += `</tr>`;
+  }
+  matrixHtml += `</tbody></table></div>`;
+
+  // Top brokers
+  const sorted = Object.entries(META.por_comercializador || {}).sort((a,b)=>b[1]-a[1]);
+  let topHtml = '<div class="card-grid">';
+  for (const [com, count] of sorted) {
+    const proys = [...new Set(LISTINGS.filter(l => l.comercializador === com).map(l => l.proyecto_id))];
+    const proyNames = proys.map(id => PROYECTOS.find(p=>p.id===id)?.nombre).filter(Boolean).join(' · ');
+    const tipo = LISTINGS.find(l => l.comercializador === com)?.comercializador_tipo || 'broker';
+    topHtml += `<div class="com-card ${tipo}">
+      <div class="tipo ${tipo}">${tipo}</div>
+      <h3>${escHtml(com)}</h3>
+      <div class="meta"><b>${count}</b> listings · ${proys.length} proyecto${proys.length>1?'s':''}</div>
+      <div class="meta" style="margin-top:6px;color:var(--text-muted)">${escHtml(proyNames)}</div>
+    </div>`;
+  }
+  topHtml += '</div>';
+
+  main.innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi"><label>Proyectos cubiertos</label><strong>${META.proyectos_con_listings}/${META.total_proyectos}</strong><div class="delta">${PROYECTOS.length - (META.proyectos_con_listings||0)} sin listings detectados</div></div>
+      <div class="kpi"><label>Listings totales</label><strong>${META.total_listings}</strong><div class="delta">a través de ${Object.keys(META.por_portal||{}).length} portales</div></div>
+      <div class="kpi"><label>Comercializadores únicos</label><strong>${META.comercializadores_unicos}</strong><div class="delta">${LISTINGS.filter(l=>l.comercializador_tipo==='developer').length} developer · ${LISTINGS.filter(l=>l.comercializador_tipo==='broker').length} broker listings</div></div>
+      <div class="kpi"><label>Competencia detectada</label><strong>${(META.competencia_detectada||[]).length}</strong><div class="delta">en zonas de los proyectos</div></div>
+    </div>
+
+    <div class="section-title">Matriz proyecto × comercializador</div>
+    ${matrixHtml}
+
+    <div class="section-title" style="margin-top:24px">Top comercializadores</div>
+    ${topHtml}
+  `;
+}
+
+function renderProyecto(proyectoId) {
+  const p = PROYECTOS.find(x => x.id === proyectoId);
+  if (!p) return;
+  const listings = LISTINGS.filter(l => l.proyecto_id === proyectoId);
+
+  const ubicTxt = p.ubicacion ? `${p.ubicacion.direccion ? p.ubicacion.direccion + ', ' : ''}${p.ubicacion.ciudad}, ${p.ubicacion.provincia}` : '—';
+  const specsHtml = p.specs ? Object.entries(p.specs).slice(0, 4).map(([k,v]) => {
+    if (typeof v === 'object') return '';
+    return `<div><label>${escHtml(k.replace(/_/g,' '))}</label><b>${escHtml(v)}</b></div>`;
+  }).join('') : '';
+  const sitioHtml = p.sitio_oficial ? `<a href="https://${p.sitio_oficial}" target="_blank">🌐 ${p.sitio_oficial}</a>` : '';
+
+  const heroHtml = `
+    <div class="proyecto-hero">
+      <div class="info">
+        <span class="type-badge type-${p.tipo}">${p.tipo || ''}</span>
+        <h2 style="margin-top:8px">${escHtml(p.nombre)}</h2>
+        <div class="subtitulo">${escHtml(p.subtitulo || '')}</div>
+        <div class="meta-row">
+          <div><label>Ubicación</label><b>${escHtml(ubicTxt)}</b></div>
+          <div><label>Listings detectados</label><b>${listings.length}</b></div>
+          <div><label>Comercializadores</label><b>${new Set(listings.map(l=>l.comercializador).filter(Boolean)).size}</b></div>
+        </div>
+        <div class="meta-row">${specsHtml}</div>
+        <div class="links">
+          ${sitioHtml}
+        </div>
+      </div>
+      <div class="map-wrap"><div id="proy-map"></div></div>
+    </div>`;
+
+  // Comercializadores cards
+  const groupedByCom = {};
+  for (const l of listings) {
+    const k = l.comercializador || 'Sin identificar';
+    groupedByCom[k] = groupedByCom[k] || [];
+    groupedByCom[k].push(l);
+  }
+  let comCardsHtml = '<div class="card-grid">';
+  for (const [com, ls] of Object.entries(groupedByCom)) {
+    const tipo = ls[0].comercializador_tipo || 'broker';
+    const precios = ls.map(l => l.precio || l.precio_min).filter(Boolean);
+    const precioStr = precios.length ?
+      (precios.length === 1 ? `USD ${fmt(precios[0])}` : `USD ${fmt(Math.min(...precios))} - ${fmt(Math.max(...precios))}`) :
+      'consultar';
+    comCardsHtml += `<div class="com-card ${tipo}">
+      <div class="tipo ${tipo}">${tipo}</div>
+      <h3>${escHtml(com)}</h3>
+      <div class="price">${precioStr}</div>
+      <div class="meta">
+        <b>${ls.length}</b> listing${ls.length>1?'s':''}<br>
+        ${ls[0].telefono ? `📱 ${escHtml(ls[0].telefono)}<br>` : ''}
+        ${ls[0].email ? `✉ ${escHtml(ls[0].email)}<br>` : ''}
+        ${ls[0].oficina ? `📍 ${escHtml(ls[0].oficina)}<br>` : ''}
+        ${ls[0].agente ? `👤 ${escHtml(ls[0].agente)}` : ''}
+      </div>
+      <div style="margin-top:8px"><a href="${ls[0].url}" target="_blank">Ver aviso ↗</a></div>
+    </div>`;
+  }
+  comCardsHtml += '</div>';
+
+  // Tabla
+  const tableHtml = listings.length ? `
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>Portal</th><th>Comercializador</th><th>Título</th>
+        <th class="num">Sup m²</th><th class="num">USD</th><th>Confianza</th><th>Link</th>
+      </tr></thead>
+      <tbody>
+        ${listings.map(l => `<tr>
+          <td><span class="portal-chip">${escHtml(l.portal)}</span></td>
+          <td>${escHtml(l.comercializador || '—')}</td>
+          <td>${escHtml(l.titulo || '')}</td>
+          <td class="num">${l.superficie_m2 ? fmt(l.superficie_m2) : (l.superficie_m2_min ? fmt(l.superficie_m2_min) + '-' + fmt(l.superficie_m2_max) : '—')}</td>
+          <td class="num">${l.precio ? fmt(l.precio) : (l.precio_min ? fmt(l.precio_min) + '-' + fmt(l.precio_max) : '—')}</td>
+          <td><span class="portal-chip">${escHtml(l.match_confidence || '—')}</span></td>
+          <td><a href="${l.url}" target="_blank">↗</a></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>` : `<div class="empty-state"><h3>Sin listings detectados aún</h3><p>Este proyecto no tiene comercializadores publicando hoy o no fueron descubiertos en este scrape.</p></div>`;
+
+  main.innerHTML = `
+    ${heroHtml}
+    ${listings.length ? `<div class="section-title">Comercializadores activos</div>${comCardsHtml}<div class="section-title" style="margin-top:24px">Listings</div>${tableHtml}` : tableHtml}
+  `;
+
+  // Map
+  if (p.ubicacion && p.ubicacion.lat) {
+    setTimeout(() => {
+      const m = L.map('proy-map', { zoomControl: true, attributionControl: false }).setView([p.ubicacion.lat, p.ubicacion.lon], 14);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd' }).addTo(m);
+      L.circleMarker([p.ubicacion.lat, p.ubicacion.lon], { radius: 14, fillColor: '#6366f1', color: '#fff', weight: 3, fillOpacity: 0.9 }).addTo(m).bindPopup(`<b>${escHtml(p.nombre)}</b><br>${escHtml(ubicTxt)}`);
+    }, 50);
+  }
+}
+
+function renderMapa() {
+  main.innerHTML = `<div id="fullmap"></div>`;
+  setTimeout(() => {
+    const m = L.map('fullmap').setView([-35, -65], 5);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd' }).addTo(m);
+    const colors = { vivienda:'#2563eb', condominio:'#6366f1', residencial:'#06b6d4', industrial:'#dc2626', logistico:'#ea580c', corporativo:'#9333ea' };
+    const bounds = [];
+    for (const p of PROYECTOS) {
+      if (!p.ubicacion?.lat) continue;
+      const count = (META.por_proyecto && META.por_proyecto[p.id]) || 0;
+      const r = Math.max(10, Math.min(28, 8 + count * 2.5));
+      const color = colors[p.tipo] || '#64748b';
+      bounds.push([p.ubicacion.lat, p.ubicacion.lon]);
+      const popup = `<b>${escHtml(p.nombre)}</b><br>
+        ${escHtml(p.subtitulo || '')}<br>
+        <span style="color:#888">${escHtml(p.ubicacion.ciudad)}, ${escHtml(p.ubicacion.provincia)}</span><br>
+        <b>${count}</b> listing${count!==1?'s':''} detectados<br>
+        ${p.sitio_oficial ? `<a href="https://${p.sitio_oficial}" target="_blank">${escHtml(p.sitio_oficial)}</a>` : ''}`;
+      L.circleMarker([p.ubicacion.lat, p.ubicacion.lon], {
+        radius: r, fillColor: color, color: '#fff', weight: 3, fillOpacity: 0.85
+      }).addTo(m).bindPopup(popup);
+    }
+    if (bounds.length) m.fitBounds(bounds, { padding: [40, 40], maxZoom: 7 });
+  }, 50);
+}
+
+function renderComercializadores() {
+  const data = {};
+  for (const l of LISTINGS) {
+    if (!l.comercializador) continue;
+    if (!data[l.comercializador]) {
+      data[l.comercializador] = { tipo: l.comercializador_tipo, listings: [], proyectos: new Set(), contacto: {} };
+    }
+    data[l.comercializador].listings.push(l);
+    data[l.comercializador].proyectos.add(l.proyecto_id);
+    if (l.telefono && !data[l.comercializador].contacto.telefono) data[l.comercializador].contacto.telefono = l.telefono;
+    if (l.email && !data[l.comercializador].contacto.email) data[l.comercializador].contacto.email = l.email;
+    if (l.oficina && !data[l.comercializador].contacto.oficina) data[l.comercializador].contacto.oficina = l.oficina;
+  }
+  const sorted = Object.entries(data).sort((a,b) => b[1].listings.length - a[1].listings.length);
+
+  let html = '<div class="card-grid">';
+  for (const [com, info] of sorted) {
+    const proyNames = [...info.proyectos].map(id => PROYECTOS.find(p=>p.id===id)?.nombre).filter(Boolean);
+    html += `<div class="com-card ${info.tipo}">
+      <div class="tipo ${info.tipo}">${info.tipo}</div>
+      <h3>${escHtml(com)}</h3>
+      <div class="meta" style="margin:8px 0">
+        <b>${info.listings.length}</b> listings en <b>${info.proyectos.size}</b> proyecto${info.proyectos.size>1?'s':''}<br>
+        <span style="color:var(--text-muted)">${proyNames.map(escHtml).join(' · ')}</span>
+      </div>
+      <div class="meta" style="border-top:1px solid var(--border); padding-top:8px; margin-top:8px">
+        ${info.contacto.telefono ? `📱 ${escHtml(info.contacto.telefono)}<br>` : ''}
+        ${info.contacto.email ? `✉ ${escHtml(info.contacto.email)}<br>` : ''}
+        ${info.contacto.oficina ? `📍 ${escHtml(info.contacto.oficina)}` : ''}
+      </div>
+    </div>`;
+  }
+  html += '</div>';
+  main.innerHTML = `<div class="section-title">${sorted.length} comercializadores detectados</div>${html}`;
+}
+
+function renderCompetencia() {
+  const competencia = META.competencia_detectada || [];
+  if (!competencia.length) {
+    main.innerHTML = `<div class="empty-state"><h3>Sin competencia detectada</h3></div>`;
+    return;
+  }
+  let html = `<div class="alert"><b>${competencia.length} comercializadores</b> con proyectos similares en zonas de tus desarrollos. No comercializan tus proyectos pero pueden interferir.</div>`;
+  html += '<div class="card-grid">';
+  for (const c of competencia) {
+    html += `<div class="com-card" style="border-left:3px solid var(--warn)">
+      <div class="tipo" style="color:var(--warn)">competidor</div>
+      <h3>${escHtml(c.nombre)}</h3>
+      <div class="meta" style="margin-top:8px">
+        <b>Proyecto:</b> ${escHtml(c.proyecto_competencia || '—')}<br>
+        ${c.ubicacion ? `<b>Ubicación:</b> ${escHtml(c.ubicacion)}<br>` : ''}
+        ${c.precio_unidad ? `<b>Precio:</b> ${escHtml(c.moneda||'')} ${fmt(c.precio_unidad)}<br>` : ''}
+        ${c.modelo ? `<b>Modelo:</b> ${escHtml(c.modelo)}<br>` : ''}
+        ${c.telefono ? `📱 ${escHtml(c.telefono)}<br>` : ''}
+        ${c.email ? `✉ ${escHtml(c.email)}` : ''}
+      </div>
+      ${c.url ? `<div style="margin-top:8px"><a href="${c.url}" target="_blank">Ver aviso ↗</a></div>` : ''}
+      ${c._nota ? `<div class="meta" style="margin-top:8px;font-style:italic;color:var(--text-muted)">${escHtml(c._nota)}</div>` : ''}
+    </div>`;
+  }
+  html += '</div>';
+  main.innerHTML = html;
+}
+
+function navigate(view, proyectoId) {
+  if (view === 'resumen') renderResumen();
+  else if (view === 'proyecto') renderProyecto(proyectoId);
+  else if (view === 'mapa') renderMapa();
+  else if (view === 'comercializadores') renderComercializadores();
+  else if (view === 'competencia') renderCompetencia();
+}
+
+tabsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  setActive(btn);
+  navigate(btn.dataset.view, btn.dataset.proyectoId);
+});
+
+// Initial
+renderResumen();
+</script>
+</body>
+</html>

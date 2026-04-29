@@ -1,0 +1,259 @@
+{
+  "_meta": {
+    "version": 1,
+    "fecha": "2026-04-29",
+    "developer_principal": "ZLT",
+    "contacto_zlt": "Junín 191, Puerto Norte, Edificio Alto Buró, Rosario",
+    "telefono_zlt": "+54 9 341 261-8540"
+  },
+  "proyectos": [
+    {
+      "id": "lumina",
+      "nombre": "Lumina",
+      "subtitulo": "Casas en Funes",
+      "ubicacion": {
+        "ciudad": "Funes",
+        "provincia": "Santa Fe",
+        "direccion": "Los Girasoles 3231 (entre Av. Fuerza Aérea y Las Margaritas)",
+        "lat": -32.9156,
+        "lon": -60.8086
+      },
+      "tipo": "condominio",
+      "categoria": "vivienda",
+      "specs": {
+        "lote_total_m2": 4000,
+        "unidades_total": 14,
+        "tipologia": "casas de 2 plantas, 3 dormitorios",
+        "m2_cubierto_unidad": 127,
+        "m2_semicubierto_unidad": 31,
+        "lote_unidad_m2_min": 160,
+        "lote_unidad_m2_max": 190
+      },
+      "amenities": ["pileta", "parrilla", "cochera pergolada", "control de acceso", "CCTV"],
+      "sitio_oficial": "luminafunes.com",
+      "queries": [
+        "Lumina Funes casas",
+        "Lumina Los Girasoles Funes",
+        "casas Funes Los Girasoles 3231",
+        "luminafunes",
+        "casas Funes Av Fuerza Aérea"
+      ],
+      "fingerprints": ["Los Girasoles 3231", "Lumina", "luminafunes.com", "14 casas Funes"]
+    },
+    {
+      "id": "condo-funes",
+      "nombre": "Condo Funes",
+      "subtitulo": "Vivienda en Funes",
+      "ubicacion": {
+        "ciudad": "Funes",
+        "provincia": "Santa Fe",
+        "direccion": null,
+        "lat": -32.9156,
+        "lon": -60.8086
+      },
+      "tipo": "vivienda",
+      "categoria": "vivienda",
+      "specs": null,
+      "sitio_oficial": "condofunes.ar",
+      "queries": [
+        "Condo Funes",
+        "condofunes",
+        "casas Condo Funes",
+        "condofunes.ar"
+      ],
+      "fingerprints": ["Condo Funes", "condofunes.ar"],
+      "_nota": "brochure en condofunes.ar inaccesible (ECONNREFUSED). Completar dirección y specs cuando sitio responda."
+    },
+    {
+      "id": "alamos",
+      "nombre": "Álamos",
+      "subtitulo": "Álamos de Añelo",
+      "ubicacion": {
+        "ciudad": "Añelo",
+        "provincia": "Neuquén",
+        "direccion": "Ruta 17, km 158.15",
+        "lat": -38.3472,
+        "lon": -68.7878
+      },
+      "tipo": "residencial",
+      "categoria": "vivienda + hotel + comercial",
+      "specs": {
+        "lote_total_m2": 20000,
+        "construido_m2": 11000,
+        "etapas": {
+          "etapa_1": {"un_2d": 60, "estado": "finalizada"},
+          "etapa_2": {"un_2d": 52, "un_1d": 2, "estado": "finalizada"},
+          "etapa_3": {"un_1d": 22, "un_2d": 30, "estado": "en proceso"}
+        },
+        "hotel": {"habitaciones": 90, "oficinas": 10, "locales_comerciales": 4},
+        "modelo_renta": "Pool de rentas vía Fideicomiso ZLT"
+      },
+      "amenities": ["seguridad", "internet", "cable TV", "alumbrado", "estacionamiento", "limpieza", "cambio ropa blanca"],
+      "sitio_oficial": "alamosdeañelo.com",
+      "construye": "CITITEK (construcción offsite)",
+      "acompana": "Grupo Edisur",
+      "queries": [
+        "Alamos Añelo departamentos",
+        "Alamos de Añelo",
+        "alamosdeanelo",
+        "Alamos Vaca Muerta hotel",
+        "departamento Añelo Alamos",
+        "Alamos Ruta 17 Añelo"
+      ],
+      "fingerprints": ["Álamos", "Alamos de Añelo", "Ruta 17 km 158", "alamosdeanelo.com", "11.000 m2 Añelo", "Pool de rentas Añelo"]
+    },
+    {
+      "id": "pi-vaca-muerta",
+      "nombre": "Parque Industrial Vaca Muerta",
+      "subtitulo": "PIVM",
+      "ubicacion": {
+        "ciudad": "Añelo",
+        "provincia": "Neuquén",
+        "direccion": "Ruta 17, km 5",
+        "lat": -38.3500,
+        "lon": -68.7900
+      },
+      "tipo": "industrial",
+      "categoria": "industrial",
+      "specs": {
+        "superficie_total_ha": 34,
+        "superficie_lotes_ha": 24,
+        "cantidad_lotes": 103,
+        "lote_min_m2": 1350,
+        "lote_max_m2": 27000,
+        "frente_min_m": 30,
+        "fos": 0.70,
+        "fot": 0.85,
+        "retiros": "frente 5m, fondo 1m, lateral 2m",
+        "usos": ["industrial", "comercial mayorista/minorista con o sin depósito", "servicios"]
+      },
+      "amenities": ["red eléctrica", "agua", "cloacas", "fibra óptica", "asfalto", "cordón cuneta", "alumbrado público", "seguridad 24h", "lotes escriturables", "naves llave en mano"],
+      "sitio_oficial": "vacamuertaindustria.com",
+      "email": "vmindustria_info@somoszlt.com",
+      "queries": [
+        "Parque Industrial Vaca Muerta",
+        "Parque Industrial Añelo",
+        "vacamuertaindustria",
+        "lote industrial Vaca Muerta Ruta 17",
+        "PIVM Añelo",
+        "Parque Industrial Añelo Ruta 17 km 5"
+      ],
+      "fingerprints": ["Parque Industrial Vaca Muerta", "Parque Industrial Añelo", "Ruta 17 km 5", "vacamuertaindustria.com", "1.350 m2 lotes", "103 lotes Añelo", "34 ha Añelo"]
+    },
+    {
+      "id": "nodo-cordoba",
+      "nombre": "Parque Logístico Nodo",
+      "subtitulo": "Nodo Córdoba",
+      "ubicacion": {
+        "ciudad": "Córdoba",
+        "provincia": "Córdoba",
+        "direccion": "Ruta Nacional 19, Km 13",
+        "lat": -31.4135,
+        "lon": -64.0991
+      },
+      "tipo": "logistico",
+      "categoria": "industrial",
+      "specs": {
+        "superficie_total_m2": 77000,
+        "etapas": {
+          "etapa_1_m2": 30000,
+          "etapa_2_m2": 30000,
+          "etapa_3_m2": 17000
+        },
+        "naves_total": 14,
+        "naves_logisticas": "1-9",
+        "naves_comerciales": "10-12",
+        "edificio_corporativo": "13",
+        "centro_convenciones": "14",
+        "nodo_flex": {
+          "superficie_m2": 14400,
+          "modulo_m2": 600,
+          "modulos": 24,
+          "combinaciones_m2": [600, 1200, 2400, 3600]
+        }
+      },
+      "amenities": ["red agua", "fibra óptica", "asfalto hormigón", "red eléctrica subterránea", "cloacas", "seguridad 24h", "coworking", "gastronomía"],
+      "sitio_oficial": "nodocordoba.com",
+      "email": "nodo_info@somoszlt.com",
+      "queries": [
+        "Nodo Córdoba parque logístico",
+        "Parque Logístico Nodo",
+        "nodocordoba",
+        "naves Ruta 19 Córdoba",
+        "Nodo Flex Córdoba galpón"
+      ],
+      "fingerprints": ["Nodo Córdoba", "Parque Logístico Nodo", "Ruta 19 km 13 Córdoba", "nodocordoba.com", "Nodo Flex"]
+    },
+    {
+      "id": "onix",
+      "nombre": "Ónix",
+      "subtitulo": "Edificio Ónix Rosario",
+      "ubicacion": {
+        "ciudad": "Rosario",
+        "provincia": "Santa Fe",
+        "direccion": "Junín 820",
+        "lat": -32.9389,
+        "lon": -60.6627
+      },
+      "tipo": "corporativo",
+      "categoria": "vivienda + corporativo",
+      "specs": {
+        "pisos": 10,
+        "tipologias": {
+          "1d": {"m2": 47.7, "pisos": "1-7"},
+          "2d_a": {"m2": 80.9, "pisos": "1-7"},
+          "2d_b": {"m2": 86.75, "pisos": "1-7"},
+          "2d_alto": {"m2": 83.35, "pisos": "8-10"},
+          "3d": {"m2": 103, "pisos": "8-10"}
+        }
+      },
+      "amenities": ["quincho", "pileta", "2 ascensores", "ladrillo termoeficiente", "puertas blindadas", "balcones vidrio/hormigón", "gas natural", "calefacción caldera"],
+      "sitio_oficial": "qaladesarrollos.com.ar",
+      "desarrolla": "Qala Desarrollos",
+      "email": "info@qaladesarrollos.com.ar",
+      "telefono": "+54 341 527 1310 / +54 9 341 389 0505",
+      "instagram": "@qala.desarrollos",
+      "oficina": "Mitre 907 Piso 8, Rosario",
+      "queries": [
+        "Onix Junin 820 Rosario",
+        "Edificio Onix Rosario",
+        "Qala desarrollos Onix",
+        "departamento Junin 820 Rosario",
+        "Onix Rosario Alto Rosario Shopping"
+      ],
+      "fingerprints": ["Ónix", "Junín 820", "Junin 820 Rosario", "Qala Desarrollos", "qaladesarrollos.com.ar"]
+    },
+    {
+      "id": "french",
+      "nombre": "French",
+      "subtitulo": "French 781 - Arroyito",
+      "ubicacion": {
+        "ciudad": "Rosario",
+        "provincia": "Santa Fe",
+        "barrio": "Arroyito",
+        "direccion": "French 781 (a metros Bv. Avellaneda y Av. Carballo)",
+        "lat": -32.9223,
+        "lon": -60.6783
+      },
+      "tipo": "vivienda",
+      "categoria": "vivienda unifamiliar",
+      "specs": {
+        "tipologia": "vivienda unifamiliar 3 pisos, 2 dormitorios",
+        "m2_total": 138,
+        "m2_cubierto": 115,
+        "m2_descubierto": 23,
+        "cocheras": 2,
+        "orientacion": "Norte"
+      },
+      "amenities": ["cocina americana", "2 baños completos", "40m² cochera", "hormigón pulido", "calefacción radiadores", "aberturas DVH", "balcón/terraza con parrilla"],
+      "sitio_oficial": null,
+      "queries": [
+        "French 781 Arroyito Rosario",
+        "casa French Arroyito",
+        "vivienda French 781",
+        "Arroyito Rosario casa Bv Avellaneda"
+      ],
+      "fingerprints": ["French 781", "Arroyito Rosario", "vivienda 138 m2 Arroyito"]
+    }
+  ]
+}
